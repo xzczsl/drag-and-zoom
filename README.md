@@ -1,8 +1,10 @@
 # Drag and Zoom
 
-本插件源自lpxlpx7的插件，原始链接https://github.com/Jurinas-vatsys-plugins/drag-and-zoom
+本插件源自lpxlpx7的插件，原始链接https://github.com/Jurinas-vatsys-plugins/drag-and-zoom.
+
 在实际使用中我发现其在计算鼠标滚轮时的算法为缩放后四舍五入，也就是说在达到缩放等级2后就无法继续放大（2*0.8=1.6, 四舍五入后仍为2），这并不足以看清楚机位号。并且在使用右键放大而产生等级0乃至复数等级后，缩放功能无法使用。
 我修复了这方面的代码，在并在大连和沈阳进行了尝试，没有任何问题。
+
 并没有经过大规模尝试，如果有什么问题与建议麻烦告诉我
 我的CID：1881995，管制群搜一下就可以私信我的
 或者使用邮箱 xu.zhuocheng@outlook.com
