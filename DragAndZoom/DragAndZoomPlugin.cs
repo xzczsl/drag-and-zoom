@@ -682,21 +682,31 @@ namespace vatSys.DragAndZoom
                 return;
 
             int current = Convert.ToInt32(getRange.Invoke(asd, null));
-            int next = delta > 0
-                ? (int)Math.Round(current * 0.8, MidpointRounding.AwayFromZero)
-                : (int)Math.Round(current * 1.25, MidpointRounding.AwayFromZero);
+            int next;
 
-            // SetZoom expects the range value, not RenderParams.Zoom. The third
-            // argument tells vatSys to write the calculated zoom into the
-            // render parameters. Without it only the internal range field
-            // changes while the picture remains at the old scale.
+            if (delta > 0)
+            {
+                // 放大：Range 变小；若四舍五入后没变小，则至少减 1
+                next = (int)Math.Round(current * 0.8, MidpointRounding.AwayFromZero);
+                if (next >= current)
+                    next = current - 1;
+                if (next < 1)
+                    next = 1;
+            }
+            else
+            {
+                // 缩小：Range 变大；若当前 <= 0 或四舍五入后没变大，则至少加 1
+                next = current <= 0
+                    ? 1
+                    : (int)Math.Round(current * 1.25, MidpointRounding.AwayFromZero);
+                if (next <= current)
+                    next = current + 1;
+            }
+
             setZoom.Invoke(asd, new object[] { (double)next, true, true, false });
             int after = Convert.ToInt32(getRange.Invoke(asd, null));
             Log("Range " + current.ToString() + " -> " + after.ToString() + " requested " + next.ToString());
 
-            // SetZoom updates the render parameters; vatSys's render loop will
-            // consume them. Request a normal paint without calling Render()
-            // directly from the UI callback.
             asd.Invalidate();
         }
 
